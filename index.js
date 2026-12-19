@@ -1834,7 +1834,6 @@ function renderBody(person) {
             if (path) { const ph = { id: newId(), src: path, desc: '', use: await autoUse(path) }; person.photos.push(ph); added.push(ph); }
         }
         renderPeople(); changed();
-        if (added.length) { toastr.info('Descrevendo as fotos novas...'); describeMany(added, person.name); }
     });
     box.find('.pui-descall').on('click', () => {
         const list = person.photos.filter(p => p.src && !String(p.desc || '').trim());
@@ -1860,7 +1859,6 @@ function renderBody(person) {
         for (const u of fresh) { const ph = await addPhotoFromUrl(person, u).catch(() => null); if (ph) { ph.pin = u; added.push(ph); } }
         renderPeople(); changed();
         toastr.success(`${added.length} foto(s) importada(s)`);
-        if (added.length) { toastr.info('Descrevendo...'); describeMany(added, person.name); }
     });
     return box;
 }
@@ -2067,10 +2065,6 @@ function openComposer() {
             const ph = { id: newId(), src: path, desc: '', use: 'any' };
             me.photos = me.photos || []; me.photos.push(ph); changed();
             addLine(ph);
-            if (typeof describeMany === 'function') describeMany([ph], me.name).then(() => {
-                const ta = box.find('.pui-lines');
-                if (ph.desc) ta.val(String(ta.val()).replace(new RegExp(`#${ph.id}\\]`), `#${ph.id}: ${ph.desc}]`));
-            });
         });
         grid.append(newBtn);
         for (const ph of (me?.photos || []).filter(p => p.src)) {
